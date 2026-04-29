@@ -1,0 +1,446 @@
+{
+	"info": {
+		"_postman_id": "fruit-quality-api",
+		"name": "Sistem Deteksi Kualitas Buah - API",
+		"description": "API Collection untuk testing Sistem Deteksi Kualitas Buah (UTS Pemrograman Client Server)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"token\", jsonData.data.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@example.com\",\n    \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Info",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user",
+							"host": ["{{base_url}}"],
+							"path": ["api", "user"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/logout",
+							"host": ["{{base_url}}"],
+							"path": ["api", "logout"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Dashboard",
+			"item": [
+				{
+					"name": "Get Dashboard Statistics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/dashboard",
+							"host": ["{{base_url}}"],
+							"path": ["api", "dashboard"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Jenis Buah",
+			"item": [
+				{
+					"name": "Get All Jenis Buah",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/jenis-buah",
+							"host": ["{{base_url}}"],
+							"path": ["api", "jenis-buah"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Jenis Buah by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/jenis-buah/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "jenis-buah", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Jenis Buah",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nama\": \"Melon\",\n    \"deskripsi\": \"Buah melon segar dengan daging buah oranye yang manis dan kaya air.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/jenis-buah",
+							"host": ["{{base_url}}"],
+							"path": ["api", "jenis-buah"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Jenis Buah",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nama\": \"Melon Hijau\",\n    \"deskripsi\": \"Buah melon hijau segar dengan daging buah oranye yang manis.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/jenis-buah/11",
+							"host": ["{{base_url}}"],
+							"path": ["api", "jenis-buah", "11"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Jenis Buah",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/jenis-buah/11",
+							"host": ["{{base_url}}"],
+							"path": ["api", "jenis-buah", "11"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Deteksi Kualitas",
+			"item": [
+				{
+					"name": "Submit Deteksi (JSON)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"jenis_buah_id\": 1,\n    \"warna_r\": 200,\n    \"warna_g\": 50,\n    \"warna_b\": 50,\n    \"panjang\": 7.5,\n    \"diameter\": 8.0,\n    \"area\": 5024,\n    \"tingkat_kematangan\": 3,\n    \"tekstur\": \"baik\",\n    \"catatan\": \"Apel merah segar dari kebun\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/deteksi",
+							"host": ["{{base_url}}"],
+							"path": ["api", "deteksi"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Deteksi (Form-Data with Image)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "jenis_buah_id",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "gambar",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "warna_r",
+									"value": "255",
+									"type": "text"
+								},
+								{
+									"key": "warna_g",
+									"value": "200",
+									"type": "text"
+								},
+								{
+									"key": "warna_b",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "panjang",
+									"value": "12.0",
+									"type": "text"
+								},
+								{
+									"key": "diameter",
+									"value": "8.5",
+									"type": "text"
+								},
+								{
+									"key": "area",
+									"value": "8010",
+									"type": "text"
+								},
+								{
+									"key": "tingkat_kematangan",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "tekstur",
+									"value": "baik",
+									"type": "text"
+								},
+								{
+									"key": "catatan",
+									"value": "Mangga harum manis matang sempurna",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/deteksi",
+							"host": ["{{base_url}}"],
+							"path": ["api", "deteksi"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Hasil Deteksi by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/deteksi/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "deteksi", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Riwayat Pemeriksaan",
+			"item": [
+				{
+					"name": "Get All Riwayat",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/riwayat",
+							"host": ["{{base_url}}"],
+							"path": ["api", "riwayat"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Riwayat with Filters",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/riwayat?jenis_buah_id=1&hasil=1&kematangan=3&page=1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "riwayat"],
+							"query": [
+								{
+									"key": "jenis_buah_id",
+									"value": "1",
+									"description": "Filter by jenis buah ID"
+								},
+								{
+									"key": "hasil",
+									"value": "1",
+									"description": "Filter by hasil (0=tidak layak, 1=layak)"
+								},
+								{
+									"key": "kematangan",
+									"value": "3",
+									"description": "Filter by tingkat kematangan (1=mentah, 2=setengah, 3=matang)"
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Pagination page number"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Model AI/ML",
+			"item": [
+				{
+					"name": "Get Model AI Info",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/model-ai",
+							"host": ["{{base_url}}"],
+							"path": ["api", "model-ai"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		},
+		{
+			"key": "token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
